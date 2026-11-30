@@ -16,6 +16,8 @@ type Props = {
   note?: string;
   /** Filled cards rather than the outlined default. */
   variant?: "outlined" | "filled";
+  /** Columns on wide screens. 3 wraps five cards as three then two. */
+  columns?: 3 | 4;
   subtle?: boolean;
 };
 
@@ -30,6 +32,7 @@ export default function CardGrid({
   items,
   note,
   variant = "outlined",
+  columns = 4,
   subtle = false,
 }: Props) {
   return (
@@ -43,7 +46,7 @@ export default function CardGrid({
           {intro && <p>{intro}</p>}
         </div>
 
-        <div className={styles.grid}>
+        <div className={`${styles.grid} ${columns === 3 ? styles.grid3 : styles.grid4}`}>
           {items.map((item) => (
             <article
               key={`${item.name ?? ""}-${item.title}`}

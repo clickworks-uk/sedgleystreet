@@ -20,7 +20,28 @@
 .grid {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  grid-template-columns: 1fr;
+  justify-content: center;
+}
+
+@media (min-width: 560px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* The Five Ks wrap three then two, as the design shows.
+   Six tracks, each card spanning two: the first three fill the row, and
+   the last two start one track in, which centres the pair beneath them
+   at the same width — offsetting by a margin would narrow the cards. */
+@media (min-width: 860px) {
+  .grid3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid3 > * { grid-column: span 2; }
+  .grid3 > :nth-child(4) { grid-column: 2 / span 2; }
+  .grid3 > :nth-child(5) { grid-column: 4 / span 2; }
+}
+
+/* The courtesies sit four across on one row. */
+@media (min-width: 860px) {
+  .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ── Card ───────────────────────────────────────────────────────────── */

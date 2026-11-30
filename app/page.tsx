@@ -24,6 +24,7 @@ export default function HomePage() {
         intro={site.fiveKs.intro}
         items={site.fiveKs.items}
         note={site.fiveKs.note}
+        columns={3}
         subtle
       />
 
@@ -38,6 +39,7 @@ export default function HomePage() {
         items={site.beforeYouCome.items}
         note={site.beforeYouCome.note}
         variant="filled"
+        columns={4}
       />
 
       <LiveStream />
