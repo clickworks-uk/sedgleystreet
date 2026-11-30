@@ -1,4 +1,5 @@
 import Link from "next/link";
+import VideoBand from "@/components/VideoBand";
 import { site } from "@/content/site";
 import { upcomingEvents, formatShortDate } from "@/lib/events";
 import styles from "./home.module.css";
@@ -11,16 +12,22 @@ export default function HomePage() {
 
   return (
     <>
+      {/* ── Video band, as the design opens with ───────────────────── */}
+      <VideoBand />
+
       {/* ── Hero ───────────────────────────────────────────────────── */}
       <section className={styles.hero}>
         <div className="container">
           <span className={`eyebrow ${styles.heroEyebrow}`}>
             Sat Sri Akal &mdash; Welcome
           </span>
-          <h1 className={styles.heroTitle}>{site.name}</h1>
+          <h1 className={styles.heroTitle}>
+            {site.name}
+            <span className={styles.heroSub}>{site.shortName}, {site.address.city}</span>
+          </h1>
           <p className={styles.heroLead}>{site.tagline}</p>
           <div className={styles.heroActions}>
-            <Link href="/contact" className="btn btn--on-dark">
+            <Link href="/contact" className="btn btn--gold">
               Plan your visit
             </Link>
             <Link href="/services" className="btn btn--on-dark">

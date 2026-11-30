@@ -1,54 +1,69 @@
 /* ─────────────────────────────────────────────────────────────────────
-   THEME TOKENS — THIS IS THE FILE TO SWAP
+   THEME TOKENS — Sedgley Street Gurdwara
    ─────────────────────────────────────────────────────────────────────
    Every colour, font and spacing value in the site resolves back to a
-   token below. To apply your own theme, change the values here; no
+   token below. To adjust the theme, change the values here; no
    component or page file needs editing.
 
-   The values currently in place are neutral placeholders, not a design
-   decision — they exist so the site is legible before your theme lands.
+   Colours were sampled directly from the supplied design: the warm grey
+   header band (#5a5856) and the gold rules above and below it
+   (#eac14f). Verify these against the theme's own stylesheet when it
+   is available.
    ───────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* ── Brand colours ───────────────────────────────────────────────── */
-  --color-primary:        #1d3f6e;  /* headers, links, primary buttons   */
-  --color-primary-dark:   #15304f;  /* hover state for primary           */
-  --color-primary-light:  #e8eef6;  /* tinted panels and table stripes   */
-  --color-accent:         #c8872b;  /* highlights, rules, active states  */
-  --color-accent-light:   #fbf3e4;  /* accent-tinted backgrounds         */
+  /* ── Brand ───────────────────────────────────────────────────────── */
+  --color-primary:        #5a5856;  /* header and footer band           */
+  --color-primary-dark:   #46443f;  /* hover state                      */
+  --color-primary-light:  #f0efed;  /* tinted panels, table stripes     */
+
+  --color-accent:         #eac14f;  /* gold — rules, highlights         */
+  --color-accent-dark:    #c49a2e;  /* gold, darkened for text on white */
+  --color-accent-light:   #fdf7e6;  /* gold-tinted backgrounds          */
 
   /* ── Surfaces & text ─────────────────────────────────────────────── */
   --color-bg:             #ffffff;
-  --color-bg-subtle:      #f6f5f2;
+  --color-bg-subtle:      #f7f6f4;
   --color-surface:        #ffffff;
-  --color-border:         #e2e0da;
-  --color-text:           #1f2328;
-  --color-text-muted:     #5c636b;
-  --color-text-on-dark:   #f5f3ef;
+  --color-dark:           #000000;  /* hero / video band                */
+  --color-border:         #e0ded9;
+  --color-text:           #26241f;
+  --color-text-muted:     #5f5c56;
+  --color-text-on-dark:   #ffffff;
 
   /* ── Typography ──────────────────────────────────────────────────── */
-  --font-heading: var(--font-serif-stack);
-  --font-body:    var(--font-sans-stack);
+  /* --font-display-family and --font-body-family are set by next/font
+     in app/layout.tsx; the fallbacks keep the site legible if the
+     webfonts fail to load. */
+  /* Set --font-display-family to Katerina once its font files are in
+     place (see the @font-face block in app/globals.css). Until then the
+     next/font family declared in app/layout.tsx supplies it. */
+  --font-display: var(--font-display-family, "Arial Narrow"), Arial, sans-serif;
+  --font-body:    var(--font-body-family, system-ui), -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --font-serif-stack: "Iowan Old Style", "Palatino Linotype", Palatino,
-                      "Book Antiqua", Georgia, "Times New Roman", serif;
-  --font-sans-stack:  system-ui, -apple-system, "Segoe UI", Roboto,
-                      "Helvetica Neue", Arial, sans-serif;
+  /* The logo's own serif, for the few places it is echoed in text. */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
   --text-xs:   0.8125rem;
   --text-sm:   0.9375rem;
   --text-base: 1.0625rem;
   --text-lg:   1.1875rem;
   --text-xl:   1.4375rem;
-  --text-2xl:  1.75rem;
-  --text-3xl:  2.25rem;
-  --text-4xl:  2.875rem;
+  --text-2xl:  1.875rem;
+  --text-3xl:  2.375rem;
+  --text-4xl:  3.25rem;
 
-  --leading-tight: 1.2;
+  --leading-tight: 1.1;
   --leading-body:  1.65;
 
+  /* Headings in this theme are uppercase, bold and tightly tracked. */
+  --heading-transform: uppercase;
+  --heading-weight:    600;  /* semi-bold */
+  --heading-tracking:  0.01em;
+  --nav-weight:        500;  /* medium */
+
   /* ── Layout ──────────────────────────────────────────────────────── */
-  --container-max: 1140px;
+  --container-max: 1200px;
   --gutter:        1rem;
 
   --space-1: 0.25rem;
@@ -62,18 +77,23 @@
   --space-9: 6rem;
 
   /* ── Shape & depth ───────────────────────────────────────────────── */
-  --radius-sm: 4px;
-  --radius:    8px;
-  --radius-lg: 14px;
+  --radius-sm: 3px;
+  --radius:    6px;
+  --radius-lg: 10px;
 
-  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06);
-  --shadow:    0 2px 8px rgb(16 24 40 / 0.08);
-  --shadow-lg: 0 12px 32px rgb(16 24 40 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(20 18 16 / 0.07);
+  --shadow:    0 2px 10px rgb(20 18 16 / 0.09);
+  --shadow-lg: 0 14px 36px rgb(20 18 16 / 0.16);
 
-  --header-height: 76px;
+  /* ── Header ──────────────────────────────────────────────────────── */
+  --header-height: 60px;
+  --header-rule:   3px;  /* thickness of the gold rules */
 }
 
-/* Wider gutters once there is room for them. */
 @media (min-width: 640px) {
   :root { --gutter: 1.5rem; }
+}
+
+@media (min-width: 900px) {
+  :root { --header-height: 72px; }
 }

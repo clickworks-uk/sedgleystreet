@@ -9,7 +9,8 @@
 
 export const site = {
   // ── Identity ──────────────────────────────────────────────────────
-  name: "Sedgley Street Gurdwara",
+  // Taken from the gurdwara's own logo.
+  name: "Guru Nanak Sikh Gurdwara",
   shortName: "Sedgley Street",
   tagline: "TODO: a short line, e.g. “A place of worship, learning and seva”",
   // Full legal / registered name, if different from the above.
@@ -18,14 +19,25 @@ export const site = {
 
   // ── Contact ───────────────────────────────────────────────────────
   address: {
-    line1: "TODO: Sedgley Street",
+    line1: "TODO: house number + Sedgley Street",
     line2: "",
-    city: "TODO: city",
+    city: "Wolverhampton",
     postcode: "TODO: postcode",
     country: "United Kingdom",
   },
   phone: "TODO: +44 ...",
   email: "TODO: info@example.org",
+
+  // ── Home page video ───────────────────────────────────────────────
+  // The design opens with a full-width video band. Provide either a
+  // YouTube/Vimeo embed URL, or a self-hosted file placed in /public.
+  // Leaving both empty shows a titled placeholder band.
+  video: {
+    embedUrl: "",          // e.g. "https://www.youtube.com/embed/XXXXXXXXXXX"
+    fileUrl: "",           // e.g. "/video/gurdwara.mp4"
+    posterUrl: "",         // still image shown before playback
+    title: "Video of Gurdwara",
+  },
 
   // Paste the Google Maps "embed" URL here to switch the map on.
   // Google Maps → Share → Embed a map → copy the src="..." value.

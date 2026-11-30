@@ -1,9 +1,20 @@
+/* The header reproduces the supplied design: a warm grey band bounded
+   above and below by gold rules, with the logo in a white panel on the
+   left that rises above the band, and uppercase navigation on the right. */
+
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  /* White strip the logo panel rises into. */
+  padding-top: var(--space-3);
+  background: var(--color-bg);
+}
+
+.band {
+  background: var(--color-primary);
+  border-top: var(--header-rule) solid var(--color-accent);
+  border-bottom: var(--header-rule) solid var(--color-accent);
 }
 
 .bar {
@@ -11,49 +22,26 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
   min-height: var(--header-height);
 }
 
+/* ── Logo ───────────────────────────────────────────────────────────── */
+/* The supplied logo has a transparent background and is used as-is: no
+   panel, no fill behind it. It rises above the band and dips just below,
+   as in the design. */
 .brand {
-  display: flex;
-  flex: 1 1 auto;
-  min-width: 0;            /* allow the text to shrink rather than wrap the row */
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--color-text);
-  text-decoration: none;
-}
-.brand:hover { color: var(--color-text); }
-
-.mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 42px; height: 42px;
-  background: var(--color-primary);
-  color: var(--color-text-on-dark);
-  border-radius: 50%;
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  font-weight: 700;
+  display: block;
+  flex: 0 0 auto;
+  margin-block: calc(var(--space-3) * -1 - var(--header-rule)) -6px;
+  line-height: 0;
 }
 
-.brandText { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-.brandName {
-  font-family: var(--font-heading);
-  font-size: var(--text-base);
-  font-weight: 600;
-}
+.logo { width: auto; height: 58px; }
 
-@media (min-width: 640px) {
-  .brandName { font-size: var(--text-lg); }
+@media (min-width: 900px) {
+  .logo { height: 74px; }
 }
-.brandTagline {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-}
-@media (max-width: 520px) { .brandTagline { display: none; } }
 
 /* ── Toggle (mobile only) ───────────────────────────────────────────── */
 .toggle {
@@ -63,21 +51,20 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  color: var(--color-text);
-  font: inherit;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-display);
   font-size: var(--text-sm);
+  font-weight: var(--nav-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.toggle:hover { background: var(--color-bg-subtle); }
+.toggle:hover { background: rgb(255 255 255 / 0.12); border-color: var(--color-accent); }
 
 .bars { display: grid; gap: 4px; width: 18px; }
-.bars span {
-  display: block; height: 2px;
-  background: currentColor;
-  border-radius: 2px;
-}
+.bars span { display: block; height: 2px; background: currentColor; border-radius: 2px; }
 
 /* ── Navigation ─────────────────────────────────────────────────────── */
 .nav { display: none; }
@@ -94,37 +81,38 @@
 .navLink {
   display: block;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius);
-  color: var(--color-text);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  color: var(--color-text-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--nav-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
 }
-.navLink:hover { background: var(--color-bg-subtle); color: var(--color-text); }
+.navLink:hover { color: var(--color-accent); }
 
 .navLinkActive {
-  color: var(--color-primary);
+  color: var(--color-accent);
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--color-accent);
+  box-shadow: inset 0 -3px 0 var(--color-accent);
 }
 
-/* Desktop: show nav inline, hide the toggle. */
+/* Desktop: navigation inline, toggle hidden. */
 @media (min-width: 900px) {
   .nav { display: block; }
   .toggle { display: none; }
 }
 
-/* Mobile: the open panel drops below the bar. */
+/* Mobile: the panel drops below the band, on the grey. */
 @media (max-width: 899px) {
   .navOpen {
     display: block;
-    /* Take a full row of the wrapping flex bar, so the panel sits
-       beneath the brand and toggle rather than squeezing beside them. */
     flex-basis: 100%;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
-    padding-bottom: var(--space-4);
-    border-top: 1px solid var(--color-border);
+    padding-bottom: var(--space-3);
+    border-top: 1px solid rgb(255 255 255 / 0.22);
   }
   .navOpen .navList {
     flex-direction: column;
@@ -132,6 +120,6 @@
     gap: 0;
     padding-top: var(--space-2);
   }
-  .navOpen .navLink { padding: var(--space-3); }
-  .navOpen .navLinkActive { box-shadow: inset 2px 0 0 var(--color-accent); }
+  .navOpen .navLink { padding: var(--space-3) var(--space-2); }
+  .navOpen .navLinkActive { box-shadow: inset 3px 0 0 var(--color-accent); }
 }

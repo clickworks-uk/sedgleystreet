@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -19,50 +20,52 @@ export default function SiteHeader() {
 
   return (
     <header className={styles.header}>
-      <div className={`container ${styles.bar}`}>
-        <Link href="/" className={styles.brand}>
-          {/* Replace with <Image> once a logo file exists in /public/images. */}
-          <span className={styles.mark} aria-hidden="true">
-            ੴ
-          </span>
-          <span className={styles.brandText}>
-            <span className={styles.brandName}>{site.name}</span>
-            <span className={styles.brandTagline}>{site.address.city}</span>
-          </span>
-        </Link>
+      <div className={styles.band}>
+        <div className={`container ${styles.bar}`}>
+          <Link href="/" className={styles.brand} aria-label={`${site.name} — home`}>
+            <Image
+              src="/images/logo.webp"
+              alt={site.name}
+              width={778}
+              height={855}
+              className={styles.logo}
+              priority
+            />
+          </Link>
 
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className={styles.bars} aria-hidden="true">
-            <span /><span /><span />
-          </span>
-          {open ? "Close" : "Menu"}
-        </button>
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls="primary-navigation"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className={styles.bars} aria-hidden="true">
+              <span /><span /><span />
+            </span>
+            {open ? "Close" : "Menu"}
+          </button>
 
-        <nav
-          id="primary-navigation"
-          aria-label="Primary"
-          className={`${styles.nav} ${open ? styles.navOpen : ""}`}
-        >
-          <ul className={styles.navList}>
-            {navLinks.map(({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className={`${styles.navLink} ${isActive(href) ? styles.navLinkActive : ""}`}
-                  aria-current={isActive(href) ? "page" : undefined}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav
+            id="primary-navigation"
+            aria-label="Primary"
+            className={`${styles.nav} ${open ? styles.navOpen : ""}`}
+          >
+            <ul className={styles.navList}>
+              {navLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className={`${styles.navLink} ${isActive(href) ? styles.navLinkActive : ""}`}
+                    aria-current={isActive(href) ? "page" : undefined}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
   );

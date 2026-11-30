@@ -1,8 +1,26 @@
 import type { Metadata } from "next";
+import { Barlow_Semi_Condensed, Source_Sans_3 } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { site, formattedAddress } from "@/content/site";
 import "./globals.css";
+
+/* Stand-in for Katerina, which is not available from Google Fonts and
+   must be self-hosted — see the @font-face block in app/globals.css.
+   Barlow Semi Condensed is the closest widely available match to the
+   supplied design. Remove this once Katerina's files are in place. */
+const display = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-display-family",
+  display: "swap",
+});
+
+const body = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-body-family",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -17,6 +35,10 @@ export const metadata: Metadata = {
     description: `A Sikh place of worship in ${site.address.city}. All are welcome.`,
     locale: "en_GB",
     type: "website",
+  },
+  icons: {
+    icon: [{ url: "/images/icon-512.png", type: "image/png", sizes: "512x512" }],
+    apple: "/images/apple-icon.png",
   },
   // TODO: set this to the live domain once it is known, so that
   // Open Graph and canonical URLs resolve correctly.
@@ -44,7 +66,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to main content

@@ -1,0 +1,46 @@
+/* The full-width black video band that opens the home page. */
+
+.band {
+  position: relative;
+  background: var(--color-dark);
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* Never taller than most of the viewport, so the content below
+     remains discoverable without scrolling past a wall of black. */
+  max-height: 78vh;
+  margin-inline: auto;
+}
+
+.frame iframe,
+.frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Placeholder shown until a video is supplied. */
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--gutter);
+  min-height: min(78vh, 480px);
+}
+
+.placeholderTitle {
+  margin: 0;
+  color: var(--color-text-on-dark);
+  font-family: var(--font-display);
+  /* Scales with the viewport so it never reaches the screen edges. */
+  font-size: clamp(1.5rem, 7vw, var(--text-3xl));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}

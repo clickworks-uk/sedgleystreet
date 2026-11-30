@@ -52,6 +52,16 @@ into "Recently held" automatically.
 
 ### 2. Theme — `styles/theme.css`
 
+The palette was sampled from the supplied design: the warm grey header
+band is `#5a5856` and the gold rules above and below it are `#eac14f`.
+
+**Typeface:** the design calls for **Katerina**, which is not available
+from Google Fonts and must be self-hosted. Until its files are supplied
+the site falls back to Barlow Semi Condensed, which is the closest
+widely available match. See `public/fonts/README.md` and the commented
+`@font-face` block at the top of `app/globals.css` to switch Katerina on.
+
+
 Every colour, font, spacing and radius in the site resolves back to a CSS
 custom property defined in this one file. The values currently in place are
 neutral placeholders, not a design decision.
@@ -108,7 +118,8 @@ styles/
 - [ ] Add the Google Maps embed URL to `site.mapEmbedUrl`
 - [ ] Set the live domain in `app/sitemap.ts`, `app/robots.ts` and the
       `metadataBase` in `app/layout.tsx`
-- [ ] Replace `app/favicon.ico` and add a logo to `public/images/`
+- [ ] Add Katerina's font files (see `public/fonts/README.md`)
+- [ ] Add the home page video to `site.video`
 - [ ] Check the charity number and registered name are correct
 
 ## Accessibility
