@@ -1,43 +1,131 @@
-/* The full-width black video band that opens the home page. */
+/* The hero video. Together with the header it fills exactly one screen,
+   so the grey welcome panel below is revealed on the first scroll. */
 
 .band {
   position: relative;
+  overflow: hidden;
   background: var(--color-dark);
+
+  /* Fall back to vh for browsers without dvh; dvh then accounts for
+     mobile browser chrome appearing and disappearing. */
+  height: calc(100vh - var(--header-total));
+  height: calc(100dvh - var(--header-total));
+
+  /* On a short landscape phone a full screen of video leaves no room
+     for anything else, so keep a sensible floor. */
+  min-height: 320px;
 }
 
-.frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  /* Never taller than most of the viewport, so the content below
-     remains discoverable without scrolling past a wall of black. */
-  max-height: 78vh;
-  margin-inline: auto;
-}
-
-.frame iframe,
-.frame video {
+/* ── Media, cropped to cover the panel ──────────────────────────────── */
+.media {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
+}
+
+.media video {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-/* Placeholder shown until a video is supplied. */
+/* An iframe cannot be object-fit, so it is oversized and centred:
+   whichever of width/height is the binding constraint, the frame still
+   covers the panel and the overflow is clipped by .band. */
+.iframeWrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc((100vh - var(--header-total)) * (16 / 9)));
+  height: max(100%, calc(100vw * (9 / 16)));
+  transform: translate(-50%, -50%);
+}
+
+.iframeWrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ── Overlay ────────────────────────────────────────────────────────── */
+/* Darkens the footage just enough for the caption to stay legible over
+   any frame, without washing the picture out. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--gutter);
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.35) 0%,
+    rgb(0 0 0 / 0) 35%,
+    rgb(0 0 0 / 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.overlayInner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.caption {
+  margin: 0;
+  color: var(--color-text-on-dark);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, var(--text-4xl));
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.5);
+}
+
+.subCaption {
+  margin: var(--space-3) 0 0;
+  max-width: 48ch;
+  color: rgb(255 255 255 / 0.92);
+  font-size: var(--text-lg);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+}
+
+/* ── Scroll cue ─────────────────────────────────────────────────────── */
+.cue {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgb(255 255 255 / 0.75);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, 6px); }
+}
+
+/* ── Placeholder, until a video is supplied ─────────────────────────── */
 .placeholder {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  padding: var(--space-8) var(--gutter);
-  min-height: min(78vh, 480px);
+  padding: var(--space-7) var(--gutter);
 }
 
 .placeholderTitle {
   margin: 0;
   color: var(--color-text-on-dark);
   font-family: var(--font-display);
-  /* Scales with the viewport so it never reaches the screen edges. */
   font-size: clamp(1.5rem, 7vw, var(--text-3xl));
   font-weight: 600;
   letter-spacing: 0.04em;

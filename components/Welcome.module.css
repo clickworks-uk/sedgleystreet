@@ -1,0 +1,110 @@
+/* The grey panel revealed by the first scroll, introducing the gurdwara
+   to visitors who have never been inside one. */
+
+.section {
+  padding-block: var(--space-7);
+  background: var(--color-primary);
+  border-top: var(--header-rule) solid var(--color-accent);
+  border-bottom: var(--header-rule) solid var(--color-accent);
+  color: var(--color-text-on-dark);
+}
+
+@media (min-width: 768px) {
+  .section { padding-block: var(--space-8); }
+}
+
+.heading {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-on-dark);
+}
+
+.eyebrow { color: var(--color-accent); }
+
+/* The opening paragraph is set larger — it carries the welcome. */
+.intro {
+  max-width: 62ch;
+  margin-bottom: var(--space-6);
+  color: #fff;
+  font-size: var(--text-lg);
+}
+
+.body { max-width: 68ch; }
+.body p { color: rgb(255 255 255 / 0.88); }
+.body p + p { margin-top: var(--space-4); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* ── Questions newcomers ask ────────────────────────────────────────── */
+.faq { padding-block: var(--space-7); }
+
+@media (min-width: 768px) {
+  .faq { padding-block: var(--space-8); }
+}
+
+.faqHead { margin-bottom: var(--space-6); }
+.faqHead p { color: var(--color-text-muted); }
+
+.faqGrid { display: grid; gap: var(--space-5); }
+
+@media (min-width: 640px) { .faqGrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .faqGrid { grid-template-columns: repeat(3, 1fr); } }
+
+.item {
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-accent);
+}
+
+.question {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.answer { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* ── Group visits ───────────────────────────────────────────────────── */
+.group {
+  padding-block: var(--space-7);
+  background: var(--color-accent-light);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .group { padding-block: var(--space-8); }
+}
+
+.groupInner { display: grid; gap: var(--space-6); align-items: start; }
+
+@media (min-width: 900px) {
+  .groupInner { grid-template-columns: 1.4fr 1fr; gap: var(--space-7); }
+}
+
+.notice { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.points { margin: 0; padding: 0; list-style: none; }
+
+.points li {
+  position: relative;
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.points li + li { margin-top: var(--space-3); }
+
+/* A gold tick, drawn rather than imported, so it inherits the theme. */
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--color-accent-dark);
+  border-bottom: 2px solid var(--color-accent-dark);
+  transform: rotate(-45deg);
+}

@@ -86,8 +86,13 @@
   --shadow-lg: 0 14px 36px rgb(20 18 16 / 0.16);
 
   /* ── Header ──────────────────────────────────────────────────────── */
-  --header-height: 60px;
-  --header-rule:   3px;  /* thickness of the gold rules */
+  --header-height: 60px;  /* the grey band's minimum height */
+  --header-rule:   3px;   /* thickness of the gold rules */
+
+  /* The header's total footprint: the white strip the logo rises into,
+     both gold rules, and the band itself. The hero subtracts this from
+     the viewport so the two together fill exactly one screen. */
+  --header-total: calc(var(--space-3) + (var(--header-rule) * 2) + var(--header-height));
 }
 
 @media (min-width: 640px) {

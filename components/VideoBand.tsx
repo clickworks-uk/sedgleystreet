@@ -2,58 +2,71 @@ import { site } from "@/content/site";
 import styles from "./VideoBand.module.css";
 
 /**
- * The black, full-width video band that opens the home page.
+ * The hero video. Together with the header it fills exactly one screen,
+ * so the welcome panel below is revealed on the first scroll.
  *
- * Renders an embed if one is configured, a self-hosted file if one is,
- * and otherwise a titled placeholder so the band still reads as
- * intended before the video exists.
+ * Takes an embed URL or a self-hosted file from `site.video`, and falls
+ * back to a titled black panel until one is supplied.
  */
 export default function VideoBand() {
-  const { embedUrl, fileUrl, posterUrl, title } = site.video;
-
-  if (embedUrl) {
-    return (
-      <section className={styles.band} aria-label={title}>
-        <div className={styles.frame}>
-          <iframe
-            src={embedUrl}
-            title={title}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      </section>
-    );
-  }
-
-  if (fileUrl) {
-    return (
-      <section className={styles.band} aria-label={title}>
-        <div className={styles.frame}>
-          {/* Muted and inline so mobile browsers permit autoplay; a
-              visible control bar keeps it operable by keyboard. */}
-          <video
-            controls
-            muted
-            playsInline
-            preload="metadata"
-            poster={posterUrl || undefined}
-          >
-            <source src={fileUrl} />
-            Your browser does not support embedded video.
-          </video>
-        </div>
-      </section>
-    );
-  }
+  const { embedUrl, fileUrl, posterUrl, title, caption, subCaption } = site.video;
+  const hasVideo = Boolean(embedUrl || fileUrl);
 
   return (
     <section className={styles.band} aria-label={title}>
-      <div className={styles.placeholder}>
-        <h2 className={styles.placeholderTitle}>{title}</h2>
-      </div>
+      {embedUrl && (
+        <div className={styles.media}>
+          <div className={styles.iframeWrap}>
+            <iframe
+              src={embedUrl}
+              title={title}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
+
+      {!embedUrl && fileUrl && (
+        <div className={styles.media}>
+          {/* Muted, looping and inline so mobile browsers allow autoplay.
+              A hero video carries no information on its own, so it is
+              marked decorative and given no controls. */}
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={posterUrl || undefined}
+            aria-hidden="true"
+            tabIndex={-1}
+          >
+            <source src={fileUrl} />
+          </video>
+        </div>
+      )}
+
+      {!hasVideo && (
+        <div className={styles.placeholder}>
+          <h2 className={styles.placeholderTitle}>{title}</h2>
+        </div>
+      )}
+
+      {hasVideo && caption && (
+        <div className={styles.overlay}>
+          <div className={styles.overlayInner}>
+            <h1 className={styles.caption}>{caption}</h1>
+            {subCaption && <p className={styles.subCaption}>{subCaption}</p>}
+          </div>
+        </div>
+      )}
+
+      <span className={styles.cue} aria-hidden="true">
+        Scroll
+      </span>
     </section>
   );
 }

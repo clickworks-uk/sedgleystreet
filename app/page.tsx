@@ -1,5 +1,7 @@
 import Link from "next/link";
+import LiveStream from "@/components/LiveStream";
 import VideoBand from "@/components/VideoBand";
+import Welcome from "@/components/Welcome";
 import { site } from "@/content/site";
 import { upcomingEvents, formatShortDate } from "@/lib/events";
 import styles from "./home.module.css";
@@ -15,27 +17,11 @@ export default function HomePage() {
       {/* ── Video band, as the design opens with ───────────────────── */}
       <VideoBand />
 
-      {/* ── Hero ───────────────────────────────────────────────────── */}
-      <section className={styles.hero}>
-        <div className="container">
-          <span className={`eyebrow ${styles.heroEyebrow}`}>
-            Sat Sri Akal &mdash; Welcome
-          </span>
-          <h1 className={styles.heroTitle}>
-            {site.name}
-            <span className={styles.heroSub}>{site.shortName}, {site.address.city}</span>
-          </h1>
-          <p className={styles.heroLead}>{site.tagline}</p>
-          <div className={styles.heroActions}>
-            <Link href="/contact" className="btn btn--gold">
-              Plan your visit
-            </Link>
-            <Link href="/services" className="btn btn--on-dark">
-              Services &amp; programmes
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── Welcome panel, revealed by the first scroll ────────────── */}
+      <Welcome />
+
+      {/* ── Live stream from the YouTube channel ───────────────────── */}
+      <LiveStream />
 
       {/* ── Timings and langar ─────────────────────────────────────── */}
       <section className="section">
@@ -120,29 +106,6 @@ export default function HomePage() {
               <Link href="/contact">get in touch</Link> for the current programme.
             </p>
           )}
-        </div>
-      </section>
-
-      {/* ── Visiting ───────────────────────────────────────────────── */}
-      <section className="section">
-        <div className="container">
-          <div className={styles.sectionHead}>
-            <span className="eyebrow">First time here?</span>
-            <h2>Visiting the gurdwara</h2>
-            <p>
-              Everyone is welcome, of every faith and none. A few simple
-              courtesies help everybody feel at ease.
-            </p>
-          </div>
-
-          <div className="grid grid--3">
-            {site.visitorGuidance.map((note, i) => (
-              <div key={i} className="card">
-                <h3>{i + 1}</h3>
-                <p>{note}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
