@@ -1,0 +1,15 @@
+# The CLI uploads the local working tree and does not apply .gitignore
+# rules, so build output and dependencies are excluded here. Vercel
+# installs and builds from source.
+node_modules
+.next
+out
+
+# Local env files — environment variables belong in project settings.
+.env
+.env.*
+!.env.example
+
+# Tooling noise
+*.tsbuildinfo
+.DS_Store
