@@ -15,6 +15,11 @@ export default function SiteHeader() {
   // Close the mobile panel whenever the route changes.
   useEffect(() => setOpen(false), [pathname]);
 
+  // Dial the gurdwara directly where a number is known; otherwise send
+  // people to the contact page rather than to a broken tel: link.
+  const phone = site.phone.startsWith("TODO") ? "" : site.phone;
+  const talkHref = phone ? `tel:${phone.replace(/\s+/g, "")}` : "/contact";
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -33,7 +38,20 @@ export default function SiteHeader() {
             />
           </Link>
 
-          <button
+          <div className={styles.right}>
+            <a href={talkHref} className={styles.talk}>
+              <svg
+                className={styles.talkIcon}
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M2.5 3.5A1.5 1.5 0 0 1 4 2h1.9a1.5 1.5 0 0 1 1.44 1.08l.7 2.4a1.5 1.5 0 0 1-.4 1.5l-1 .97a11.6 11.6 0 0 0 4.41 4.41l.97-1a1.5 1.5 0 0 1 1.5-.4l2.4.7A1.5 1.5 0 0 1 18 13.1V15a1.5 1.5 0 0 1-1.5 1.5h-.5A13.5 13.5 0 0 1 2.5 4v-.5Z" />
+              </svg>
+              Talk to us
+            </a>
+
+            <button
             type="button"
             className={styles.toggle}
             aria-expanded={open}
@@ -43,8 +61,9 @@ export default function SiteHeader() {
             <span className={styles.bars} aria-hidden="true">
               <span /><span /><span />
             </span>
-            {open ? "Close" : "Menu"}
-          </button>
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
 
           <nav
             id="primary-navigation"

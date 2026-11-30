@@ -1,21 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import styles from "./Welcome.module.css";
 
 /**
- * The grey panel revealed by the first scroll: an introduction to the
- * gurdwara for visitors who may never have been inside one, followed by
- * the questions newcomers most often ask.
+ * "Welcome to the Gurdwara" — the first thing revealed by scrolling past
+ * the video. Introduces the gurdwara to visitors who have never been
+ * inside one, beside a photograph.
  */
 export default function Welcome() {
-  const { heading, intro, paragraphs, faq } = site.welcome;
-  const group = site.groupVisits;
+  const { heading, intro, paragraphs, image, imageAlt } = site.welcome;
 
   return (
-    <>
-      <section className={styles.section}>
-        <div className="container">
-          <span className={`eyebrow ${styles.eyebrow}`}>Sat Sri Akal</span>
+    <section className={styles.section}>
+      <div className={`container ${styles.inner}`}>
+        <div>
+          <span className="eyebrow">Sat Sri Akal</span>
           <h2 className={styles.heading}>{heading}</h2>
 
           <p className={styles.intro}>{intro}</p>
@@ -30,56 +30,31 @@ export default function Welcome() {
             <Link href="/contact" className="btn btn--gold">
               Plan your visit
             </Link>
-            <Link href="/about" className="btn btn--on-dark">
-              About the gurdwara
+            <Link href="/about" className="btn btn--outline">
+              About us
             </Link>
           </div>
         </div>
-      </section>
 
-      <section className={styles.faq}>
-        <div className="container">
-          <div className={styles.faqHead}>
-            <span className="eyebrow">First time here?</span>
-            <h2>Questions people usually ask</h2>
-            <p>
-              If anything else would help you feel at ease before visiting,
-              please <Link href="/contact">get in touch</Link> &mdash; no
-              question is too basic.
-            </p>
-          </div>
-
-          <div className={styles.faqGrid}>
-            {faq.map((item) => (
-              <div key={item.q} className={styles.item}>
-                <h3 className={styles.question}>{item.q}</h3>
-                <p className={styles.answer}>{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.group}>
-        <div className="container">
-          <div className={styles.groupInner}>
-            <div>
-              <span className="eyebrow">Schools &amp; groups</span>
-              <h2>{group.heading}</h2>
-              <p>{group.intro}</p>
-              <p className={styles.notice}>{group.notice}</p>
-              <Link href="/contact" className="btn btn--primary">
-                Arrange a group visit
-              </Link>
+        <figure className={styles.figure}>
+          {image ? (
+            <Image
+              src={image}
+              alt={imageAlt}
+              width={800}
+              height={1000}
+              className={styles.image}
+            />
+          ) : (
+            <div className={styles.imagePlaceholder}>
+              <span>
+                A photograph of the gurdwara goes here &mdash; set{" "}
+                <code>welcome.image</code> in <code>content/site.ts</code>.
+              </span>
             </div>
-            <ul className={styles.points}>
-              {group.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-    </>
+          )}
+        </figure>
+      </div>
+    </section>
   );
 }

@@ -17,7 +17,7 @@ export default function LiveStream() {
       <div className="container">
         <div className={styles.head}>
           <span className="eyebrow">Watch</span>
-          <h2>Live from the Darbar Sahib</h2>
+          <h2>Watch live sitting at home</h2>
           <p>
             Diwan is streamed live so that those who cannot attend in
             person &mdash; the housebound, the unwell, and sangat abroad

@@ -1,0 +1,106 @@
+.section { padding-block: var(--space-7); }
+
+@media (min-width: 768px) {
+  .section { padding-block: var(--space-8); }
+}
+
+.head {
+  max-width: 62ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+.head p { margin-inline: auto; color: var(--color-text-muted); }
+
+/* The bordered card the fields sit inside, as drawn. */
+.card {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 768px) {
+  .card { padding: var(--space-6); }
+}
+
+.row { display: grid; gap: var(--space-4); }
+
+@media (min-width: 640px) {
+  .rowSplit { grid-template-columns: 1fr 1fr; }
+}
+
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field + .field, .row + .row, .row + .field { margin-top: var(--space-4); }
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: var(--space-3);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+.input:focus, .textarea:focus { background: var(--color-surface); }
+
+.textarea { min-height: 160px; resize: vertical; }
+
+.input:disabled, .textarea:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.btnDisabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Notice shown while sending is not yet switched on ──────────────── */
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-accent-light);
+  border-left: var(--header-rule) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.notice p { margin: 0; }
+.notice p + p { margin-top: var(--space-2); }
+
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15em;
+  color: var(--color-accent-dark);
+}
+
+/* Keeps the honeypot out of sight and out of the tab order. */
+.honeypot {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

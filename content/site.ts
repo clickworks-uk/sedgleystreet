@@ -70,59 +70,128 @@ export const site = {
       "take part in anything you are not comfortable with.",
     paragraphs: [
       "At the centre of every gurdwara is the Guru Granth Sahib Ji, the " +
-        "Sikh scripture. Sikhs regard it not as a book about the Guru but " +
-        "as the living Guru itself, which is why it is treated with such " +
-        "care: placed on a raised platform beneath a canopy, attended at " +
-        "all times, and why those entering the hall cover their heads, " +
-        "remove their shoes and bow before it.",
-      "The main hall is the Darbar Sahib. People sit on the floor — there " +
-        "are no chairs at the front and nobody sits higher than anyone " +
-        "else, because in the gurdwara there is no hierarchy of rank, " +
-        "caste, wealth or gender. Kirtan, the singing of scripture set to " +
-        "music, continues through the day, and visitors are welcome simply " +
-        "to sit and listen for as long as they wish.",
-      "Adjoining the hall is the langar, a kitchen and dining hall where a " +
-        "free vegetarian meal is served to every single person who comes " +
-        "through the door — Sikh or not, in need or not. Everyone sits " +
-        "together in rows on the same floor and eats the same food. Langar " +
-        "has been part of Sikhi since Guru Nanak Dev Ji established it " +
-        "over five hundred years ago, as a practical rejection of the idea " +
-        "that some people are too high or too low to eat beside others.",
+        "Sikh scripture, which Sikhs regard not as a book about the Guru " +
+        "but as the living Guru itself. In the main hall everyone sits " +
+        "together on the floor, because here there is no hierarchy of " +
+        "rank, caste, wealth or gender.",
+      "Alongside the hall is the langar, where a free vegetarian meal is " +
+        "served to every person who comes through the door — Sikh or not, " +
+        "in need or not. It has been part of Sikhi since Guru Nanak Dev Ji " +
+        "established it over five hundred years ago.",
     ],
-    // Short answers to what newcomers most often want to know.
-    faq: [
+    // Photograph for this section. TODO: add a real image of the gurdwara.
+    image: "",
+    imageAlt: "",
+  },
+
+  // ── The Five Ks ───────────────────────────────────────────────────
+  // The articles of faith worn by initiated Sikhs.
+  fiveKs: {
+    heading: "How to recognise a Sikh?",
+    intro:
+      "Sikhs who have taken amrit wear five articles of faith, each one a " +
+      "daily reminder of the commitment they have made. Together they are " +
+      "known as the Five Ks.",
+    items: [
       {
-        q: "Do I have to be Sikh to visit?",
-        a: "No. Visitors of every faith and of none are genuinely welcome, " +
-          "and have been for as long as gurdwaras have existed.",
+        name: "Kes",
+        title: "Uncut hair",
+        body: "Hair is left uncut throughout life and kept covered, " +
+          "usually by a turban or chunni, as an acceptance of the form " +
+          "one was given rather than an attempt to improve on it.",
       },
       {
-        q: "What should I wear?",
-        a: "Modest clothing that covers the legs and shoulders, and a head " +
-          "covering for everyone regardless of gender. Scarves are " +
-          "available at the entrance if you do not have one.",
+        name: "Kanga",
+        title: "Wooden comb",
+        body: "A small comb kept in the hair, used twice daily. It stands " +
+          "for cleanliness and discipline — hair is kept tidy, not " +
+          "neglected.",
       },
       {
-        q: "Is there a charge?",
-        a: "No. There is no charge to enter and no charge for langar. " +
-          "Donations are welcome but never expected or solicited.",
+        name: "Kara",
+        title: "Steel bracelet",
+        body: "A plain iron or steel band worn on the wrist. Its circle " +
+          "has no beginning and no end, and it sits where the hand can " +
+          "see it, as a restraint on wrongdoing.",
       },
       {
-        q: "How long should I stay?",
-        a: "As long or as little as you like. People come and go " +
-          "throughout the day; there is no set start or finish to attend.",
+        name: "Kirpaan",
+        title: "Ceremonial sword",
+        body: "A blade carried as a duty to defend anyone who is " +
+          "defenceless, of any faith. It is an article of faith and a " +
+          "responsibility, never a weapon of aggression.",
       },
       {
-        q: "Can I take photographs?",
-        a: "Please ask first, and avoid photographing inside the Darbar " +
-          "Hall during worship.",
-      },
-      {
-        q: "Will someone show me around?",
-        a: "Yes — if you would like a short introduction, get in touch " +
-          "beforehand and we will arrange for someone to meet you.",
+        name: "Kachera",
+        title: "Cotton undergarment",
+        body: "A practical cotton garment, historically suited to riding " +
+          "and movement, worn as a reminder of self-restraint and " +
+          "readiness.",
       },
     ],
+    note:
+      "Not every Sikh wears all five. Those who have taken amrit commit " +
+      "to them; others observe them in part. Nobody visiting is expected " +
+      "to wear any of them.",
+  },
+
+  // ── History teaser ────────────────────────────────────────────────
+  roots: {
+    heading: "The roots of the Gurdwara",
+    body:
+      "TODO: two or three sentences on how this gurdwara began — the " +
+      "families who founded it, when it opened on Sedgley Street, and how " +
+      "it has grown since.",
+    image: "",
+    imageAlt: "",
+    ctaLabel: "Learn more",
+    ctaHref: "/about",
+  },
+
+  // ── Virtual tour ──────────────────────────────────────────────────
+  // A Google Street View / Maps embed, or a Matterport tour URL.
+  // In Google Maps: find the gurdwara, Share → Embed a map → copy the
+  // src="..." value. Leave empty to show a placeholder.
+  virtualTour: {
+    heading: "Virtual tour",
+    intro:
+      "Have a look inside before you visit — the Darbar Sahib, the langar " +
+      "hall and the entrance where shoes and head coverings are left.",
+    embedUrl: "",
+  },
+
+  // ── Before you come ───────────────────────────────────────────────
+  beforeYouCome: {
+    heading: "Do I need to do anything before coming to the gurdwara?",
+    intro:
+      "Very little. Four simple courtesies, and all of them are easy to " +
+      "do once you arrive — somebody will show you if you are unsure.",
+    items: [
+      {
+        title: "Zero intoxicants",
+        body: "Please do not bring tobacco, alcohol or any other " +
+          "intoxicant onto the premises, and do not come having used them.",
+      },
+      {
+        title: "Cover your head",
+        body: "Everyone covers their head inside, regardless of gender or " +
+          "faith. Head coverings are available at the entrance if you do " +
+          "not have one.",
+      },
+      {
+        title: "Take off your socks and shoes",
+        body: "Shoes and socks come off before entering the hall. There " +
+          "are racks by the door and the floors are carpeted.",
+      },
+      {
+        title: "Wash your hands",
+        body: "A washing area sits just inside the entrance. Wash your " +
+          "hands, and your feet if you wish, before going through.",
+      },
+    ],
+    note:
+      "That is all. There is no dress code beyond modest clothing, no " +
+      "charge, and no expectation that you take part in anything.",
   },
 
   // ── Group visits ──────────────────────────────────────────────────

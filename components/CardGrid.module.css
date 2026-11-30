@@ -1,0 +1,83 @@
+/* Shared layout for the two card rows in the design: the Five Ks and
+   the "before you come" courtesies. Both are a centred heading above a
+   row of outlined cards, with a note beneath. */
+
+.section { padding-block: var(--space-7); }
+
+@media (min-width: 768px) {
+  .section { padding-block: var(--space-8); }
+}
+
+.head {
+  max-width: 62ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.head p { margin-inline: auto; color: var(--color-text-muted); }
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+
+/* ── Card ───────────────────────────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-lg);
+}
+
+/* The "before you come" variant is filled rather than outlined. */
+.cardFilled {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-top: var(--header-rule) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.name {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xl);
+}
+
+.title {
+  margin-bottom: var(--space-3);
+  color: var(--color-accent-dark);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.body {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ── Note ───────────────────────────────────────────────────────────── */
+.note {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 68ch;
+  margin: var(--space-6) auto 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.note p { margin: 0; }
+
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15em;
+  color: var(--color-accent-dark);
+}

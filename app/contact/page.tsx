@@ -123,8 +123,23 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* ── Visitor guidance ───────────────────────────────────────── */}
+      {/* ── Group visits ───────────────────────────────────────────── */}
       <section className="section">
+        <div className="container">
+          <span className="eyebrow">Schools &amp; groups</span>
+          <h2>{site.groupVisits.heading}</h2>
+          <p>{site.groupVisits.intro}</p>
+          <ul>
+            {site.groupVisits.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          <p>{site.groupVisits.notice}</p>
+        </div>
+      </section>
+
+      {/* ── Visitor guidance ───────────────────────────────────────── */}
+      <section className="section section--subtle">
         <div className="container">
           <h2>Before you visit</h2>
           <ul>
